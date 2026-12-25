@@ -24,10 +24,81 @@ dialog .ward .gown{height:min(53vh,65vw)}.kissSpace{height:36vh}.gown{flex-shrin
 @media(min-width:721px){.cover .hero{right:6%}}
 @media(max-width:720px){.ward .gown{height:42dvh}.rack button{padding:9px 0}}
 @media(max-height:520px) and (orientation:landscape){.ward .gown{height:78dvh}}
-.face.lin{background-image:var(--lin);background-size:cover;background-position:center;aspect-ratio:2/3}.gallery .lin{aspect-ratio:1/2}.hero.lin{max-width:39vw}@media(max-width:720px){.hero.lin{max-width:85vw}}header{padding-top:max(8px,env(safe-area-inset-top))}footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}button{touch-action:manipulation}html{-webkit-text-size-adjust:100%}</style>
+.face.lin{background-image:var(--lin);background-size:cover;background-position:center;aspect-ratio:2/3}.gallery .lin{aspect-ratio:1/2}.hero.lin{max-width:39vw}@media(max-width:720px){.hero.lin{max-width:85vw}}/* The speaker sits between the location and the dialogue. */
+.stage,.cover{--mid:72%;--start:max(60px,8dvh);--rise:103dvh;overflow-x:clip;position:relative}
+.stage.left{--mid:28%}
+.stage.history{--start:max(105px,13dvh)}
+.stage header,.cover header,.cover footer{position:relative;z-index:3;background:linear-gradient(180deg,#160f11ef,#180e10b8);text-shadow:0 2px 3px #000}
+.stage .tag{position:relative;z-index:3}
+.stage .shade{background:linear-gradient(0deg,#100b10bb,transparent 36%,#140d1038 85%,#160d1160)}
+.stage .bg{filter:saturate(.87) brightness(.84)}
+.figure{position:fixed;pointer-events:none;left:var(--mid);transform:translateX(-50%);top:var(--start);z-index:-1;height:var(--rise);aspect-ratio:1/3;background:var(--cast) var(--column) top / 300% 100% no-repeat;filter:drop-shadow(0 8px 10px #190c1255);mask-image:linear-gradient(#000 96%,transparent 100%)}
+.figure6{aspect-ratio:2/3;background-size:contain;background-position:center;--rise:102dvh}
+.figure0{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.figure4{clip-path:inset(0 0 0 1.5%)}
+.figure5{clip-path:inset(0 0 0 2.8%)}
+.figure.wedding{aspect-ratio:.375;height:166dvh;top:calc(var(--start) - 1dvh)}
+.figure .gown{width:100%;height:100%;box-shadow:none;border:0;clip-path:var(--veil)}
+.cover .figure{--mid:73%;height:104dvh}
+.cover .shade{background:linear-gradient(90deg,#120e14fa,#110d11ab 34%,transparent 80%)}
+.stage .card{position:relative;width:min(42%,610px);padding:0;background:none;border:none;box-shadow:none;margin:auto 0 auto 10%;padding-top:54px;padding-bottom:18px}
+.stage.left .card{margin-left:auto;margin-right:10%}
+.stage:not(.visibleActor) .card,.stage.narrative .card,.stage.decision .card{width:min(92%,660px);margin:auto auto 3dvh}
+.stage .paper{position:relative;border:2px solid #50271e;border-radius:4px;padding:25px 27px 22px;background:linear-gradient(115deg,#fff1d8,#f5dfb9);color:#281a1c;box-shadow:inset 0 0 0 3px #f4dcaf,inset 0 0 0 4px #b48b52,0 6px 20px #1a080c66;isolation:isolate}
+.stage .paper p{font:500 clamp(18px,1.66vw,25px)/1.4 Georgia,serif;margin:3px 0;overflow-wrap:anywhere}
+.stage .paper small{display:block;color:#ffedc5;position:absolute;top:-19px;right:22px;background:linear-gradient(135deg,#a33321,#782019);border:1px solid #f1c280;outline:2px solid #542116;box-shadow:0 2px 6px #34130f50;letter-spacing:1px;text-transform:none;font:600 16px/1.1 Georgia,serif;padding:7px 18px;white-space:nowrap}
+.stage.left .paper small{left:22px;right:auto}
+.paper small:before,.paper small:after{content:'✦';font-size:11px;color:#edbf77;vertical-align:2px;margin:0 7px}
+.paper:before,.paper:after{position:absolute;content:'';width:37px;height:37px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%23794b2b' stroke-width='2' d='M4 46V16H16V4H46M7 39Q27 14 7 11Q16 26 36 7'/%3E%3Cpath fill='%231f574d' d='M12 14Q6 28 12 35Q17 26 12 14M14 12Q26 6 35 12Q29 19 14 12'/%3E%3Cpath fill='%23a13121' stroke='%2350271e' d='M12 7C15 -3 25 6 18 12C26 17 18 25 12 18C6 26 -2 16 6 12C-2 7 7 -2 12 7Z'/%3E%3Ccircle cx='12' cy='12' r='3' fill='%23edb955'/%3E%3C/svg%3E")}
+.paper:before{left:-8px;top:-8px}.paper:after{bottom:-8px;right:-8px;transform:rotate(180deg)}
+.stage.left .paper:before{left:auto;right:-8px;transform:scaleX(-1)}
+.speech.visibleActor .pointer{position:absolute;right:-33px;top:29%;width:35px;height:34px;background:#50271e;clip-path:polygon(0 25%,100% 0,0 100%)}
+.speech.visibleActor .pointer:after{content:'';position:absolute;inset:3px 7px 4px 0;background:#f6e2bf;clip-path:inherit}
+.speech.visibleActor.left .pointer{right:auto;left:-33px;transform:scaleX(-1)}
+.stage.narrative .paper{background:linear-gradient(125deg,#132728f7,#152022fa);box-shadow:inset 0 0 0 3px #132326,inset 0 0 0 4px #937447;border-color:#28190e;color:#ffe9c9}
+.stage.narrative .paper small{background:#1b4543}
+.stage .card .row{border:0;gap:12px;padding:0;margin:13px 0 0}
+.stage .row button,.stage .opt{background:#1b1616f5;color:#fce5bf;font:600 15px/1.3 system-ui;border:1px solid #c49251;padding:11px 18px;border-radius:3px}
+.stage .row .btn,.stage .opt.chosen{background:#882517}
+.stage .opt{margin-top:7px}
+.stage .opt:before{content:'◆';color:#dfad69;margin-right:12px;font-size:11px}
+.stage .opt:hover{background:#842818;text-decoration:none}
+.stage.decision .paper{padding:21px 24px 12px}
+.stage.decision .paper p{font-size:19px}
+.stage.embrace .bg{filter:none}
+@media(min-width:761px){.stage.decision.visibleActor .card{width:44%;margin:auto 0 auto 6%}.stage.left.decision.visibleActor .card{margin-left:auto;margin-right:6%}.stage .kissSpace{height:25dvh}}
+@media(max-width:760px) and (orientation:portrait){
+.stage,.cover{--mid:59%;--start:max(53px,8dvh);--rise:111dvh}
+.stage.left{--mid:41%}
+.stage.history{--start:max(101px,14dvh)}
+.stage .figure6{--rise:94dvh}
+.cover .figure{--mid:62%;height:100dvh}
+.cover .shade{background:linear-gradient(0deg,#100b10df,transparent 55%)}
+.cover main{background:linear-gradient(0deg,#150d11f5,transparent);text-shadow:0 2px 5px #160c0c}
+.stage .card,.stage.left .card,.stage.narrative .card,.stage.decision .card,.stage:not(.visibleActor) .card{width:90%;margin:auto auto max(3dvh,env(safe-area-inset-bottom));padding:0}
+.stage.visibleActor.speech .card{margin-bottom:clamp(34px,18dvh,175px)}
+.stage.visibleActor:before{content:'';order:0}
+.stage header,.stage .tag{order:-2}
+.stage.visibleActor:before{min-height:37dvh}
+.stage.visibleActor.decision:before{min-height:26dvh}
+.stage .paper{padding:24px 21px 17px}
+.stage .paper p,.stage.decision .paper p{font-size:clamp(17px,4.7vw,21px)}
+.stage .paper small{font-size:15px;right:auto;left:18px;padding:7px 10px}
+.stage.left .paper small{right:18px;left:auto}
+.stage .paper:before{right:-8px;left:auto;transform:scaleX(-1)}
+.stage.left .paper:before{left:-8px;right:auto;transform:none}
+.speech.visibleActor .pointer,.speech.visibleActor.left .pointer{transform:none;right:31%;left:auto;top:-27px;width:33px;height:29px;clip-path:polygon(0 100%,85% 0,100% 100%)}
+.speech.visibleActor.left .pointer{right:auto;left:29%;transform:scaleX(-1)}
+.speech.visibleActor .pointer:after{inset:6px 2px 0 4px;background:#f8e5c4}
+.stage .opt{padding:10px 12px}
+.stage.embrace .kissSpace{height:42dvh}
+}
+@media(orientation:landscape) and (max-height:520px){.stage .card,.stage.left .card{width:48%;margin-left:4%;padding:30px 0 10px}.stage.left .card{margin-left:auto;margin-right:4%}.stage .paper{padding:18px 20px 10px}.stage .paper p{font-size:17px}.stage .opt{padding:7px}.stage.visibleActor.decision .card{width:54%;margin:auto 3%}.stage.visibleActor.left.decision .card{margin-left:auto}.stage .figure{top:52px}}
+@media(prefers-reduced-motion:no-preference){.stage.entering .figure{animation:appear .24s ease-out}.stage .paper{animation:appear .13s ease-out}@keyframes appear{from{opacity:.3}to{opacity:1}}}
+.figure.figure0{background-image:var(--kai);background-size:contain;background-position:50% top;aspect-ratio:2/3;height:104dvh}.cover .figure.wedding{height:163dvh}@media(max-width:680px){.stage.visibleActor.speech.history .card{margin-bottom:4dvh}}.cover main small{display:inline-block;background:#210f11de;padding:5px 9px;color:#ffe1ab}.cover main .seal{color:#ffb69e}header{padding-top:max(8px,env(safe-area-inset-top))}footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}button{touch-action:manipulation}html{-webkit-text-size-adjust:100%}</style>
 <div id="warning"></div><div id="app"><main>Открываем дневник…</main></div><dialog id="modal"></dialog>
 <script>
-const art={"first":"./first.webp","second":"./second.webp","palace":"./palace.webp","kiss":"./kiss.webp","veil1":"./veil1.webp","veil2":"./veil2.webp","veil3":"./veil3.webp","lin":"./lin.webp","morning":"./morning.webp"};
+const art={"first":"./first.webp","second":"./second.webp","palace":"./palace.webp","kiss":"./kiss.webp","veil1":"./veil1.webp","veil2":"./veil2.webp","veil3":"./veil3.webp","lin":"./lin.webp","morning":"./morning.webp","castA":"./castA.webp","castB":"./castB.webp","castC":"./castC.webp","kai":"./kai.webp"};
 const cast=[
 ['Кай','Чёрная пантера','Десять лет назад я была на его похоронах. Гроб тогда так и не открыли.'],
 ['Мэй','Невеста · 28 лет','Отец обещал мне, что я сама выберу мужа. А потом наш клан проиграл войну.'],
@@ -251,20 +322,58 @@ function face(i,c=''){if(i===6)return '<div role="img" aria-label="Лин" class
 function gown(i,c=''){return '<div role="img" aria-label="'+gowns[i]+'" class="gown '+c+'" style="--sheet:var(--veil'+(1+Math.floor(i/4))+');--x:'+((i%4)*100/3)+'%"></div>'}
 function bg(i){const day=i>=5;if(day)i-=5;return '<div class="bg" style="background-image:var(--'+(day?'morning':i===4?'kiss':'palace')+');'+(i===4?'background-position:55% 25%':'background-size:max(202vw,303vh) max(135vw,202vh);background-position:'+(i%2?'99.5%':'0.5%')+' '+(i>=2?'99.5%':'0.5%'))+'"></div><div class="shade"></div>'}
 const btn=(action,label,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+label+'</button>';
+// Silhouette edges for the twelve veils in the original wardrobe (384 by 1024).
+const veils=[
+'3,380 95,95 120,61 128,18 159,41 210,31 244,13 250,59 278,91 381,377',
+'3,404 76,139 118,70 130,21 163,48 219,42 252,23 255,67 288,110 381,399',
+'3,352 109,75 127,56 131,17 162,42 221,39 258,15 260,58 282,85 381,370',
+'3,413 79,147 112,74 99,23 147,34 186,6 215,31 268,15 251,56 286,101 381,379',
+'3,296 100,98 124,65 125,21 161,43 193,19 214,47 249,20 255,66 286,97 381,324',
+'3,356 97,94 130,51 134,20 167,36 222,34 253,19 258,57 286,92 381,355',
+'3,344 98,102 130,54 134,21 166,44 222,36 253,21 255,55 283,88 381,336',
+'3,343 97,101 126,57 134,18 166,45 222,39 254,19 258,59 288,95 381,329',
+'3,324 106,82 133,57 137,19 164,42 225,40 252,19 257,55 285,91 381,333',
+'3,317 103,93 129,57 131,19 163,40 196,10 217,42 250,21 255,55 283,91 381,316',
+'3,347 104,89 130,59 134,19 161,39 192,16 220,41 252,17 256,59 282,89 381,344',
+'3,324 107,85 129,57 136,21 164,38 219,33 249,18 254,55 280,84 381,329'
+].map(path=>'polygon('+ (path+' 381,1024 3,1024').split(' ').map(pair=>pair.split(',').map((p,i)=>Number(p)*100/(i?1024:384)+'%').join(' ')).join(',')+')');
+function person(who,bridal=false){
+ if(bridal)return '<div class="figure wedding" style="--veil:'+veils[state.d.dress??0]+'">'+gown(state.d.dress??0)+'</div>';
+ if(!Number.isInteger(who)||who<0||who>6)return '';
+ return '<div class="figure figure'+who+'" role="img" aria-label="'+cast[who][0]+'" style="--cast:var(--cast'+(who<3?'A':who<6?'B':'C')+');--column:'+(who%3*50)+'%"></div>'
+}
+let lastActor='';
+function scene(x,list,past){
+ const speech=x.who>=0&&x.who<8,choice=!!x.opts,photo=x.bg===4;
+ let who=x.who;
+ if(!speech){
+   who=undefined;
+   for(let j=cursor-1;j>=0&&list[j].bg===x.bg&&!list[j].title;j--){
+    if(list[j].who<8){who=list[j].who;break}
+   }
+   if(x.id==='start'||x.id==='dress')who=1;
+ }
+ const bride=who===7||who===1&&(x.bg<3||x.id==='dress');
+ const left=who===1,visual=photo?'':person(who,bride);
+ const stamp=[x.bg,who,bride].join('/');
+ root.className='stage '+(left?'left':'right')+(speech?' speech':choice?' decision':' narrative')+(photo?' embrace':'')+(past?' history':'')+(visual?' visibleActor':'')+(lastActor===stamp?'':' entering');
+ lastActor=stamp;
+ const label=choice?(past?'Ваш выбор':'Решение Мэй'):x.who===7?'Незнакомка':cast[x.who]?.[0]||'Мэй · рассказ';
+ return (photo?'<div class="kissSpace"></div>':visual)+'<section class="card" aria-live="polite"><div class="paper"><i class="pointer" aria-hidden="true"></i><small>'+label+'</small><p>'+x.t+'</p></div>'
+}
+
 function draw(){
  const list=pages(),x=list[cursor],past=cursor<state.at,end=state.at===list.length;
  root.className=home?'cover':'';
  const ch2=state.at>=firstPages().length&&!firstPages().at(-1).opts;const top='<header>'+btn('menu()',home?'О книге':'‹ Меню')+'<span>'+(home?'YUKI TECHNOLOGIES':x?places[x.bg]:'Конец главы')+'</span>'+btn('logbook()','Дневник')+'</header>';
  let html=bg(home?1:x?.bg??0)+top;
- if(home)html+=face(1,'hero')+'<main><small><b class="seal">18+</b> Сезон I　/　Глава '+(ch2?'02':'01')+'</small><h1>Невеста<br><i>девяти</i><br>кланов</h1><p>'+(ch2?'Вторая дочь':'Красная нить')+'</p>'+btn('start()',end?'Итоги главы':state.at?'Продолжить　→':'Начать　→','btn')+'</main><footer>'+btn('gallery()','Герои')+btn('wardrobe()','Платья')+(state.at?btn('review(0)','Перечитать'):'')+'</footer>';
+ if(home)html+=person(1,true)+'<main><small><b class="seal">18+</b> Сезон I　/　Глава '+(ch2?'02':'01')+'</small><h1>Невеста<br><i>девяти</i><br>кланов</h1><p>'+(ch2?'Вторая дочь':'Красная нить')+'</p>'+btn('start()',end?'Итоги главы':state.at?'Продолжить　→':'Начать　→','btn')+'</main><footer>'+btn('gallery()','Герои')+btn('wardrobe()','Платья')+(state.at?btn('review(0)','Перечитать'):'')+'</footer>';
  else if(!x)html+='<main><small>Глава 02 завершена</small><h2>Вторая дочь</h2><p>Впереди — «Пожар».</p>'+btn('logbook()','Открыть дневник','btn')+btn('review(firstPages().length)','Перечитать главу')+btn('back()','‹ Назад')+'</main>';
  else {
  if(past)html+='<div class="tag">Только чтение　·　'+btn('resume()','К текущему моменту →')+'</div>';
  if(x.title)html+='<main><small>Сезон I　/　Глава 02</small><h2>Вторая дочь</h2><p>На рассвете, во дворце</p>'+btn(past?'forward()':'advance()','К следующей странице　→','btn')+btn('back()','‹ Назад')+'</main>';else if(x.id==='dress'&&!past)html+=rack();
  else{
- let actor=x.who===7||x.id==='dress'||(x.who===1&&x.bg<3)||x.id==='start'?gown(state.d.dress,'look'):x.bg!==4&&x.who<7&&x.who!==1?face(x.who,'hero'):'';
- if(x.bg===4)actor='<div class="kissSpace"></div>';
- html+=actor+'<section class="card"><small>'+(x.opts?(past?'Ваш выбор':'Решение Мэй'):(x.who===7?'Незнакомка':cast[x.who]?.[0])||'Мэй · от первого лица')+'</small><p>'+x.t+'</p>';
+ html+=scene(x,list,past);
  if(x.opts)html+=x.opts.map(([label],i)=>past?(state.d[x.id]===i?'<button disabled class="opt chosen">✓ '+label+'</button>':''):btn('choose('+i+')',label,'opt')).join('');
  html+='<div class="row">'+(cursor?btn('back()','‹ Назад'):'<span></span>')+(past?btn('forward()','Вперёд ›','btn'):x.opts?'':btn('advance()','Далее ›','btn'))+'</div></section>';
  }
