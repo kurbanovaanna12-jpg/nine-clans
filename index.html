@@ -117,7 +117,49 @@ header .devtag,.devnav button{background:#73271a;color:#ffe1ab;border:1px solid 
 .silk:before{left:97.8%;clip-path:var(--wings)}
 .silk:after{right:97.8%;clip-path:var(--other)}
 .ward{overflow:clip;overflow-clip-margin:4px}.ward .silk{margin-inline:2%}.cover,.stage{overflow-x:clip}
-@media(max-aspect-ratio:4/5){.stage .figure.wedding,.cover .figure.wedding{--mid:50%;height:min(166dvh,219vw)}.stage .figure:not(.wedding){left:clamp(19dvh,var(--mid),calc(100vw - 19dvh))}.stage .figure.figure0,.stage .figure.figure6{left:50%}}header{padding-top:max(8px,env(safe-area-inset-top))}footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}button{touch-action:manipulation}html{-webkit-text-size-adjust:100%}</style>
+@media(max-aspect-ratio:4/5){.stage .figure.wedding,.cover .figure.wedding{--mid:50%;height:min(166dvh,219vw)}.stage .figure:not(.wedding){left:clamp(19dvh,var(--mid),calc(100vw - 19dvh))}.stage .figure.figure0,.stage .figure.figure6{left:50%}}/* The floor follows the hem, independent of the height of the controls. */
+#app:has(.ward),dialog:has(.ward){overflow-x:clip;background:#211518}
+#app:has(.ward) .bg,#app:has(.ward) .shade{display:none}
+#app:has(.ward) header,dialog:has(.ward) .close{position:relative;z-index:3}
+.ward{width:100%;max-width:none;overflow:visible;filter:none;padding:20px 4%;gap:6%}
+.ward article{position:relative;z-index:2;box-shadow:0 12px 45px #11070780}
+.podium{position:relative;flex:none;margin-inline:2%}
+.podium .silk{margin:0;filter:brightness(.96) saturate(.92) drop-shadow(-8px 4px 7px #240e1040)}
+.boards{position:absolute;width:220vw;left:50%;transform:translateX(-50%);pointer-events:none}
+.boards{top:84%;height:100vh;overflow:hidden;border-top:5px solid #160c0a;box-shadow:0 -4px 0 #673e28,0 -10px 0 #241511}
+.boards:before,.boards:after{content:'';position:absolute;inset:0}
+.boards:before{background:repeating-linear-gradient(90deg,#120807 0 2px,#bc744933 3px,transparent 5px 8vw),repeating-linear-gradient(0deg,#160a08 0 2px,#ffbb7020 3px,transparent 5px 65px),repeating-linear-gradient(1deg,#5a251315 0 1px,#ffda9212 2px,transparent 4px 7px),linear-gradient(100deg,#331b18,#995735 56%,#321712);transform-origin:center top;transform:perspective(45vh) rotateX(56deg)}
+.boards:after{background:linear-gradient(#130808aa,transparent 7%,#140b0ac4 34%,#160d0b 50%),radial-gradient(ellipse 32% 21% at 55% 9%,#fbae551f,transparent 90%)}
+.contact{position:absolute;left:-32%;width:164%;bottom:-3.3%;height:10%;background:radial-gradient(ellipse,#0c0504 0 32%,#130707de 48%,#11050470 58%,transparent 71%);transform:rotate(-1deg)}
+.contact:before{content:'';position:absolute;inset:-40% 14% 12% -50%;background:radial-gradient(ellipse,#100501ee,#170a08a6 42%,transparent 69%);transform:rotate(5deg)}
+.silk .gown{position:relative}.silk .gown:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#3b0d1d44,transparent 58%,#ffc56822),linear-gradient(0deg,#210b1680,transparent 18%)}.silk:before,.silk:after{background-image:linear-gradient(100deg,#3b0d1d44,transparent 58%,#ffc56822),linear-gradient(0deg,#210b1680,transparent 18%),var(--sheet);background-size:100% 100%,100% 100%,400% 100%;background-position:center,center,var(--x) center}
+#app{--shadow:-16px;--tone:sepia(.13) brightness(.94) saturate(.94);--glow:#ffa95326}
+#app[data-light="1"],#app[data-light="5"]{--shadow:13px;--tone:brightness(.87) saturate(.82) hue-rotate(-6deg);--glow:#8daaff24}
+#app[data-light="2"],#app[data-light="6"],#app[data-light="7"],#app[data-light="8"]{--shadow:10px;--tone:sepia(.08) brightness(.98);--glow:#ffdf9321}
+.stage .figure,.cover .figure{filter:var(--tone) drop-shadow(var(--shadow) 13px 15px #1c090d70)}
+.stage.visibleActor:after,.cover:after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 78% 16%,var(--glow),transparent 58%),linear-gradient(transparent 53%,#140b1040 84%,#10090f8c)}
+.stage .card,.cover main{z-index:1;position:relative}
+.stage .figure6{--rise:107dvh}
+@media(max-width:720px) and (orientation:portrait){
+.ward{gap:4dvh;padding:8px 4% 12px}
+.ward article{margin-top:0}
+.ward .gown{height:clamp(28dvh,100dvh - 436px,48dvh)}
+dialog .ward .gown{height:49dvh}
+}
+
+#app:has(.ward){overflow:clip}
+dialog:has(.ward){overflow:auto;overflow-x:hidden}
+.ward{overflow:clip;overflow-clip-margin:0;min-height:calc(100dvh - 60px);margin:0 auto}
+.boards{isolation:isolate;background:#23130d;transform:translateX(-50%) translateZ(0)}
+.boards:before{opacity:.63;background:repeating-linear-gradient(90deg,#120807ab 0 1px,#bc744933 2px,transparent 4px 11vw),repeating-linear-gradient(0deg,#160a0866 0 1px,#ffbb7020 2px,transparent 4px 94px),repeating-linear-gradient(1deg,#5a251315 0 1px,#ffda9212 2px,transparent 4px 7px),linear-gradient(100deg,#331b18,#995735 56%,#321712)}
+.contact{z-index:1;bottom:-4%;width:174%;left:-37%;height:12%;filter:blur(2px);background:radial-gradient(ellipse at center,#0c0504 0%,#110505fc 42%,#10030299 53%,transparent 71%)}
+.contact:before{background:radial-gradient(ellipse at center,#100501ee,#170a08a6 42%,transparent 69%)}
+.podium .silk{z-index:2}
+.ward{position:relative;background:linear-gradient(0deg,#170909d9,transparent 56%),radial-gradient(ellipse at 42% 45%,transparent,#1007088a 85%),var(--palace) 99.5% 90.5% / max(202vw,280dvh) 228%}
+.contact{bottom:-2.8%;height:10%;opacity:.94}
+.boards:after{z-index:1;background:linear-gradient(#130808aa,transparent 7%,#140b0ac4 34%,#160d0b 50%),radial-gradient(ellipse 32% 21% at 55% 9%,#fbae551f,transparent 90%)}
+.boards:before{transform:none;background:repeating-linear-gradient(0deg,#160a08ba 0 1px,#ffbb7020 2px,transparent 3px 6dvh),repeating-linear-gradient(1deg,#5a251315 0 1px,#ffda9212 2px,transparent 4px 7px),linear-gradient(100deg,#331b18,#995735 56%,#321712)}
+@media(max-width:720px) and (orientation:portrait){.ward{background-size:100% 100%,100% 100%,max(202vw,166dvh) 204%;background-position:center,center,99.5% 99.5%}}header{padding-top:max(8px,env(safe-area-inset-top))}footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}button{touch-action:manipulation}html{-webkit-text-size-adjust:100%}</style>
 <div id="warning"></div><div id="app"><main>Открываем дневник…</main></div><dialog id="modal"></dialog>
 <script>
 const art={"first":"./first.webp","second":"./second.webp","palace":"./palace.webp","kiss":"./kiss.webp","veil1":"./veil1.webp","veil2":"./veil2.webp","veil3":"./veil3.webp","lin":"./lin.webp","morning":"./morning.webp","castA":"./castA.webp","castB":"./castB.webp","castC":"./castC.webp","kai":"./kai.webp"};
@@ -449,9 +491,9 @@ function draw(){
  html+='<div class="row">'+(cursor?btn('back()','‹ Назад'):'<span></span>')+(past?btn('forward()','Вперёд ›','btn'):x.opts?'':btn('advance()','Далее ›','btn'))+'</div></section>';
  }
  }
- root.innerHTML=html;window.scrollTo(0,0)
+ root.dataset.light=home?1:x?.bg??0;root.innerHTML=html;window.scrollTo(0,0)
 }
-function rack(view=false){return '<div class="ward">'+gown(fit)+'<article><small>Примерка　/　'+(fit+1)+' из 12</small><h2>'+gowns[fit]+'</h2><div class="rack">'+gowns.map((_,i)=>btn('tryDress('+i+','+view+')',i+1,i===fit?'active':'')).join('')+'</div>'+(view?'<p>Просмотр коллекции. Выбор сохраняется только перед свадьбой.</p>':'<p>Примеряй свободно. После выхода к гостям сменить платье нельзя.</p>'+btn('choose('+fit+')','Выйти к гостям　→','btn'))+'</article></div>'}
+function rack(view=false){return '<div class="ward"><div class="podium"><div class="boards"></div><i class="contact"></i>'+gown(fit)+'</div><article><small>Примерка　/　'+(fit+1)+' из 12</small><h2>'+gowns[fit]+'</h2><div class="rack">'+gowns.map((_,i)=>btn('tryDress('+i+','+view+')',i+1,i===fit?'active':'')).join('')+'</div>'+(view?'<p>Просмотр коллекции. Выбор сохраняется только перед свадьбой.</p>':'<p>Примеряй свободно. После выхода к гостям сменить платье нельзя.</p>'+btn('choose('+fit+')','Выйти к гостям　→','btn'))+'</article></div>'}
 function tryDress(i,view){if(!view&&(home||cursor!==0||state.at!==0))return;fit=i;view?wardrobe():draw()}
 function wardrobe(){popup(rack(true))}
 function start(){home=false;resume()}
