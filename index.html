@@ -103,6 +103,13 @@ dialog[open]:has(.ward){display:flex;flex-direction:column}
 dialog:has(.ward) .close{align-self:flex-end;margin:6px 12px;background:#1a1011da;border-radius:50%;width:48px;height:48px}
 dialog .ward .gown{height:72dvh}
 @media(max-width:720px) and (orientation:portrait){dialog .ward .gown{height:47dvh}.ward{padding:8px 0}.ward .gown{height:min(45dvh,max(32dvh,100dvh - 416px))}}
+
+.devswitch,.exitDev{display:block;color:#ffdfb1;font:600 14px system-ui;margin:6px auto 0;background:#190f10d9;border-radius:22px}
+.devswitch:before{content:'';display:inline-block;width:32px;height:18px;border-radius:10px;background:radial-gradient(circle at 9px center,#fff 6px,transparent 7px),#665450;vertical-align:middle;margin-right:8px}
+.devswitch[aria-checked=true]:before{background:radial-gradient(circle at 23px center,#fff 6px,transparent 7px),#ab3426}
+header .devtag,.devnav button{background:#73271a;color:#ffe1ab;border:1px solid #bc925d;border-radius:6px;padding:8px}
+.devnav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+#linePick{display:block;width:100%;margin:8px 0 12px;padding:10px;background:#302220;color:#ffedc9;font:16px system-ui}
 header{padding-top:max(8px,env(safe-area-inset-top))}footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}button{touch-action:manipulation}html{-webkit-text-size-adjust:100%}</style>
 <div id="warning"></div><div id="app"><main>Открываем дневник…</main></div><dialog id="modal"></dialog>
 <script>
@@ -370,12 +377,49 @@ function scene(x,list,past){
  return (photo?'<div class="kissSpace"></div>':visual)+'<section class="card" aria-live="polite"><div class="paper"><i class="pointer" aria-hidden="true"></i><small>'+label+'</small><p>'+x.t+'</p></div>'
 }
 
+const devAvailable=typeof launch==='undefined';
+let original=null,route={};
+function toggleDev(){
+ modal.close();
+ if(original){
+  ({state,home,cursor,fit}=original);original=null;route={};draw();return
+ }
+ original={state,home,cursor,fit};route={...state.d};
+ devJump(cursor);devPanel()
+}
+function itinerary(){
+ const current=state;
+ try{
+  state=fresh();
+  for(let n=0;n<40;n++){
+   const list=pages(),q=list.find(x=>x.opts&&!(x.id in state.d));
+   if(!q)return list;
+   const pick=route[q.id]??({dress:10,night:1,show:1}[q.id]??0);
+   state.d[q.id]=q.opts[pick]?pick:0
+  }
+  throw Error('Проверь дерево решений')
+ }finally{state=current}
+}
+function devJump(n){
+ if(!original)return;
+ const list=itinerary();
+ if(!Number.isInteger(n)||n<0||n>list.length)return;
+ const d={};
+ for(const x of list.slice(0,n))if(x.opts)d[x.id]=route[x.id]??({dress:10,night:1,show:1}[x.id]??0);
+ state={at:n,d};home=false;cursor=n;fit=route.dress??10;modal.close();draw()
+}
+function devPanel(){
+ if(!original)return;
+ const list=itinerary(),secondAt=list.findIndex(x=>x.title),mark=(q,i)=>(i+1)+' · '+(q.opts?'◆ ':q.title?'Глава 2 · ':places[q.bg]+' · ')+q.t.slice(0,66);
+ const items=list.map((q,i)=>'<option value="'+i+'" '+(cursor===i?'selected':'')+'>'+mark(q,i)+'</option>').join('');
+ popup('<h2>Проверка сюжета</h2><p>Основное сохранение защищено. В пропущенных сценах используются твои ответы или первый вариант. Для новой примерки выбран шёлк, интимные сцены по умолчанию пропускаются.</p><div class="devnav">'+btn('devJump(0)','С начала')+btn('devJump('+secondAt+')','Глава 2')+btn('devJump('+Math.max(0,cursor-1)+')','‹ Страница')+btn('devJump('+Math.min(list.length,cursor+1)+')','Страница ›')+'</div><label>Перейти к реплике<select id="linePick">'+items+'<option value="'+list.length+'" '+(cursor===list.length?'selected':'')+'>Итоги</option></select></label>'+btn('devJump(+$(&quot;linePick&quot;).value)','Открыть страницу','btn')+btn('toggleDev()','Выключить режим разработчика','exitDev')+'<h3>Переиграть выбор</h3>'+list.map((q,i)=>q.opts?btn('devJump('+i+')',mark(q,i),'opt'):'').join(''))
+}
 function draw(){
  const list=pages(),x=list[cursor],past=cursor<state.at,end=state.at===list.length;
  root.className=home?'cover':'';
- const ch2=state.at>=firstPages().length&&!firstPages().at(-1).opts;const top='<header>'+btn('menu()',home?'О книге':'‹ Меню')+'<span>'+(home?'YUKI TECHNOLOGIES':x?places[x.bg]:'Конец главы')+'</span>'+btn('logbook()','Дневник')+'</header>';
+ const ch2=state.at>=firstPages().length&&!firstPages().at(-1).opts;const top='<header>'+btn('menu()',home?'О книге':'‹ Меню')+(original?btn('devPanel()','Тест · '+(cursor+1)+' ▾','devtag'):'<span>'+(home?'YUKI TECHNOLOGIES':x?places[x.bg]:'Конец главы')+'</span>')+btn('logbook()',original?'Сцены':'Дневник')+'</header>';
  let html=bg(home?1:x?.bg??0)+top;
- if(home)html+=person(1,true)+'<main><small><b class="seal">18+</b> Сезон I　/　Глава '+(ch2?'02':'01')+'</small><h1>Невеста<br><i>девяти</i><br>кланов</h1><p>'+(ch2?'Вторая дочь':'Красная нить')+'</p>'+btn('start()',end?'Итоги главы':state.at?'Продолжить　→':'Начать　→','btn')+'</main><footer>'+btn('gallery()','Герои')+btn('wardrobe()','Платья')+(state.at?btn('review(0)','Перечитать'):'')+'</footer>';
+ if(home)html+=person(1,true)+'<main><small><b class="seal">18+</b> Сезон I　/　Глава '+(ch2?'02':'01')+'</small><h1>Невеста<br><i>девяти</i><br>кланов</h1><p>'+(ch2?'Вторая дочь':'Красная нить')+'</p>'+btn('start()',end?'Итоги главы':state.at?'Продолжить　→':'Начать　→','btn')+(devAvailable?'<button class="devswitch" role="switch" aria-checked="'+!!original+'" onclick="toggleDev()">Режим разработчика</button>':'')+'</main><footer>'+btn('gallery()','Герои')+btn('wardrobe()','Платья')+(state.at?btn('review(0)','Перечитать'):'')+'</footer>';
  else if(!x)html+='<main><small>Глава 02 завершена</small><h2>Вторая дочь</h2><p>Впереди — «Пожар».</p>'+btn('logbook()','Открыть дневник','btn')+btn('review(firstPages().length)','Перечитать главу')+btn('back()','‹ Назад')+'</main>';
  else {
  if(past)html+='<div class="tag">Только чтение　·　'+btn('resume()','К текущему моменту →')+'</div>';
@@ -394,13 +438,13 @@ function wardrobe(){popup(rack(true))}
 function start(){home=false;resume()}
 function resume(){cursor=state.at;draw()}
 function menu(){if(home)return popup('<h2>Красная нить</h2><p>18+ · Все герои романтических сцен взрослые. В двух главах есть насилие, угрозы и добровольная интимная сцена, которую можно пропустить.</p><p>Стрелки ← → листают историю. После выбора прошлые страницы открываются только для чтения. Дневник позволяет перейти к любому принятому решению.</p><p>Игра сохраняется в этом браузере на этом устройстве.</p>');home=true;draw()}
-function review(i){if(i<0||i>state.at)return;modal.close();home=false;cursor=i;draw()}
+function review(i){if(original)return devJump(i);if(i<0||i>state.at)return;modal.close();home=false;cursor=i;draw()}
 function back(){if(!home&&!modal.open&&cursor>0)review(cursor-1)}
 function forward(){if(home||modal.open)return;if(cursor<state.at)review(cursor+1);else advance()}
-function advance(){if(home||modal.open||cursor!==state.at)return;const x=pages()[cursor];if(!x||x.opts)return;state.at++;save();resume()}
-function choose(i){if(home||modal.open||cursor!==state.at)return;const q=pages()[cursor];if(!q?.opts?.[i]||q.id in state.d)return;state.d[q.id]=i;state.at++;save();resume()}
+function advance(){if(home||modal.open||cursor!==state.at)return;const x=pages()[cursor];if(!x||x.opts)return;state.at++;if(!original)save();resume()}
+function choose(i){if(home||modal.open||cursor!==state.at)return;const q=pages()[cursor];if(!q?.opts?.[i]||q.id in state.d)return;state.d[q.id]=i;if(original)route[q.id]=i;state.at++;if(!original)save();resume()}
 function popup(t){modal.innerHTML=btn('modal.close()','✕','close')+t;if(!modal.open)modal.showModal();modal.scrollTop=0}
-function logbook(){const links=pages().slice(0,state.at).map((q,i)=>q.opts?btn('review('+i+')',q.opts[state.d[q.id]][1]+'　›','opt'):'').join('');popup('<h2>Дневник Мэй</h2><small>Перейти к решению · только чтение</small>'+(state.at>firstPages().length&&!firstPages().at(-1).opts?btn('review(firstPages().length)','К началу второй главы','btn'):'')+(links||'<p>Здесь появятся твои решения.</p>')+(state.at?btn('review('+state.at+')','К текущему моменту','btn'):''))}
+function logbook(){if(original)return devPanel();const links=pages().slice(0,state.at).map((q,i)=>q.opts?btn('review('+i+')',q.opts[state.d[q.id]][1]+'　›','opt'):'').join('');popup('<h2>Дневник Мэй</h2><small>Перейти к решению · только чтение</small>'+(state.at>firstPages().length&&!firstPages().at(-1).opts?btn('review(firstPages().length)','К началу второй главы','btn'):'')+(links||'<p>Здесь появятся твои решения.</p>')+(state.at?btn('review('+state.at+')','К текущему моменту','btn'):''))}
 function gallery(){popup('<h2>Герои</h2><div class="gallery">'+cast.slice(0,state.d.twin==null?6:7).map(([n],i)=>btn('bio('+i+')',face(i)+n)).join('')+'</div>')}
 function bio(i){popup('<h2>'+cast[i][0]+'</h2><small>'+cast[i][1]+'</small><p>'+cast[i][2]+'</p>'+btn('gallery()','← Все герои'))}
 document.addEventListener('keydown',e=>{if(home||modal.open||e.repeat)return;if(e.key==='ArrowLeft')back();if(e.key==='ArrowRight')forward()});draw()
