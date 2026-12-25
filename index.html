@@ -96,7 +96,7 @@ dialog .ward .gown{height:min(53vh,65vw)}.kissSpace{height:36vh}.gown{flex-shrin
 @media(orientation:landscape) and (max-height:520px){.stage .card,.stage.left .card{width:48%;margin-left:4%;padding:30px 0 10px}.stage.left .card{margin-left:auto;margin-right:4%}.stage .paper{padding:18px 20px 10px}.stage .paper p{font-size:17px}.stage .opt{padding:7px}.stage.visibleActor.decision .card{width:54%;margin:auto 3%}.stage.visibleActor.left.decision .card{margin-left:auto}.stage .figure{top:52px}}
 @media(prefers-reduced-motion:no-preference){.stage.entering .figure{animation:appear .24s ease-out}.stage .paper{animation:appear .13s ease-out}@keyframes appear{from{opacity:.3}to{opacity:1}}}
 .figure.figure0{background-image:var(--kai);background-size:contain;background-position:50% top;aspect-ratio:2/3;height:104dvh}.cover .figure.wedding{height:163dvh}@media(max-width:680px){.stage.visibleActor.speech.history .card{margin-bottom:4dvh}}.cover main small{display:inline-block;background:#210f11de;padding:5px 9px;color:#ffe1ab}.cover main .seal{color:#ffb69e}
-.ward .gown{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+
 .ward{filter:drop-shadow(0 8px 10px #0e0408aa)}
 dialog:has(.ward){width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;border:0;background:linear-gradient(#18090e44,#18090e99),var(--palace) 99.5% 99.5% / max(202vw,303vh) max(135vw,202vh)}
 dialog[open]:has(.ward){display:flex;flex-direction:column}
@@ -110,7 +110,14 @@ dialog .ward .gown{height:72dvh}
 header .devtag,.devnav button{background:#73271a;color:#ffe1ab;border:1px solid #bc925d;border-radius:6px;padding:8px}
 .devnav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
 #linePick{display:block;width:100%;margin:8px 0 12px;padding:10px;background:#302220;color:#ffedc9;font:16px system-ui}
-header{padding-top:max(8px,env(safe-area-inset-top))}footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}button{touch-action:manipulation}html{-webkit-text-size-adjust:100%}</style>
+
+.silk{position:relative;flex:none;filter:drop-shadow(0 1px 1px #321511aa)}
+.figure.wedding{mask-image:none}.figure .silk{width:100%;height:100%}
+.silk:before,.silk:after{content:'';position:absolute;top:0;width:100%;height:100%;background:var(--sheet) var(--x) center / 400% 100% no-repeat;transform:scaleX(-1);pointer-events:none;z-index:-1}
+.silk:before{left:97.8%;clip-path:var(--wings)}
+.silk:after{right:97.8%;clip-path:var(--other)}
+.ward{overflow:clip;overflow-clip-margin:4px}.ward .silk{margin-inline:2%}.cover,.stage{overflow-x:clip}
+@media(max-aspect-ratio:4/5){.stage .figure.wedding,.cover .figure.wedding{--mid:50%;height:min(166dvh,219vw)}.stage .figure:not(.wedding){left:clamp(19dvh,var(--mid),calc(100vw - 19dvh))}.stage .figure.figure0,.stage .figure.figure6{left:50%}}header{padding-top:max(8px,env(safe-area-inset-top))}footer{padding-bottom:max(8px,env(safe-area-inset-bottom))}button{touch-action:manipulation}html{-webkit-text-size-adjust:100%}</style>
 <div id="warning"></div><div id="app"><main>Открываем дневник…</main></div><dialog id="modal"></dialog>
 <script>
 const art={"first":"./first.webp","second":"./second.webp","palace":"./palace.webp","kiss":"./kiss.webp","veil1":"./veil1.webp","veil2":"./veil2.webp","veil3":"./veil3.webp","lin":"./lin.webp","morning":"./morning.webp","castA":"./castA.webp","castB":"./castB.webp","castC":"./castC.webp","kai":"./kai.webp"};
@@ -334,14 +341,17 @@ try{const prev=JSON.parse(localStorage.getItem(key));if(prev&&prev.d&&Number.isI
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('warning').textContent='Браузер не разрешил сохранять игру. Не закрывай вкладку.'}}
 for(const [id,url] of Object.entries(art))document.documentElement.style.setProperty('--'+id,'url('+url+')');
 function face(i,c=''){if(i===6)return '<div role="img" aria-label="Лин" class="face lin '+c+'"></div>';return '<div role="img" aria-label="'+cast[i][0]+'" class="face '+c+'" style="--sheet:var(--'+(i<3?'first':'second')+');--x:'+([1,50,100,0,50,100][i])+'%"></div>'}
-function gown(i,c=''){return '<div role="img" aria-label="'+gowns[i]+'" class="gown '+c+'" style="--veil:'+veils[i]+';--sheet:var(--veil'+(1+Math.floor(i/4))+');--x:'+((i%4)*100/3)+'%"></div>'}
+function gown(i,c=''){
+ const sheet='--sheet:var(--veil'+(1+Math.floor(i/4))+');--x:'+((i%4)*100/3)+'%;';
+ return '<div class="silk" style="'+sheet+'--wings:'+wings[i]+'"><div role="img" aria-label="'+gowns[i]+'" class="gown '+c+'" style="--veil:'+veils[i]+'"></div></div>'
+}
 function bg(i){const day=i>=5;if(day)i-=5;return '<div class="bg" style="background-image:var(--'+(day?'morning':i===4?'kiss':'palace')+');'+(i===4?'background-position:55% 25%':'background-size:max(202vw,303vh) max(135vw,202vh);background-position:'+(i%2?'99.5%':'0.5%')+' '+(i>=2?'99.5%':'0.5%'))+'"></div><div class="shade"></div>'}
 const btn=(action,label,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+label+'</button>';
 // Silhouette edges for the twelve veils in the original wardrobe (384 by 1024).
-const veils=[
-'3,380 95,95 120,61 128,18 159,41 210,31 244,13 250,59 278,91 381,377',
+const outlines=[
+'3,380 46,276 53,269 63,209 95,95 120,61 128,18 159,41 210,31 244,13 250,59 278,91 315,222 354,329 381,377',
 '3,404 76,139 118,70 130,21 163,48 219,42 252,23 255,67 288,110 381,399',
-'3,352 109,75 127,56 131,17 162,42 221,39 258,15 260,58 282,85 381,370',
+'3,352 43,230 109,75 127,56 131,17 162,42 221,39 258,15 260,58 282,85 336,260 381,370',
 '3,413 79,147 112,74 99,23 147,34 186,6 215,31 268,15 251,56 286,101 381,379',
 '3,296 100,98 124,65 125,21 161,43 193,19 214,47 249,20 255,66 286,97 381,324',
 '3,356 97,94 130,51 134,20 167,36 222,34 253,19 258,57 286,92 381,355',
@@ -351,7 +361,16 @@ const veils=[
 '3,317 103,93 129,57 131,19 163,40 196,10 217,42 250,21 255,55 283,91 381,316',
 '3,347 104,89 130,59 134,19 161,39 192,16 220,41 252,17 256,59 282,89 381,344',
 '3,324 107,85 129,57 136,21 164,38 219,33 249,18 254,55 280,84 381,329'
-].map(path=>'polygon('+ (path+' 381,994 344,1002 296,1007 235,1011 192,1014 132,1011 70,1006 3,996').split(' ').map(pair=>pair.split(',').map((p,i)=>Number(p)*100/(i?1024:384)+'%').join(' ')).join(',')+')');
+];
+const veils=outlines.map(path=>'polygon('+ (path+' 381,994 344,1002 296,1007 235,1011 192,1014 132,1011 70,1006 3,996').split(' ').map(pair=>pair.split(',').map((p,i)=>Number(p)*100/(i?1024:384)+'%').join(' ')).join(',')+')');
+// Continue the embroidered edges beyond each cropped atlas column.
+const wings=outlines.map(path=>{
+ const ends=path.split(' '),ys=[ends[0],ends.at(-1)].map(p=>+p.split(',')[1]);
+ return ys.reverse().map((y,i)=>{
+  const pts=[[382,y-6],[375,y+16],[361,y+60],[356,y+95],[357,y+116],[362,y+149],[360,y+181],[352,y+220],[343,y+265],[339,y+312],[344,780],[337,860],[324,930],[309,979],[382,994]];
+  return 'polygon('+pts.map(([x,h])=>(i?384-x:x)*100/384+'% '+h*100/1024+'%').join(',')+')'
+ }).join(';--other:')
+})
 function person(who,bridal=false){
  if(bridal)return '<div class="figure wedding" style="--veil:'+veils[state.d.dress??0]+'">'+gown(state.d.dress??0)+'</div>';
  if(!Number.isInteger(who)||who<0||who>6)return '';
@@ -451,5 +470,11 @@ document.addEventListener('keydown',e=>{if(home||modal.open||e.repeat)return;if(
 
 
 
+
+
+
 </script></html>
+
+
+
 
